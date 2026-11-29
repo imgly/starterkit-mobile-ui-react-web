@@ -66,7 +66,6 @@ const ChangeCropSecondary = () => {
               ariaLabel="Scale"
               min={100}
               value={cropScaleRatio * 100}
-              trackStartValue={100}
               max={400}
               onChange={(value) => scale(value / 100)}
             />
@@ -76,7 +75,6 @@ const ChangeCropSecondary = () => {
               ariaLabel="Straighten"
               min={-45}
               value={currentCropRotationDegrees}
-              trackStartValue={0}
               max={45}
               onAfterChange={() => {
                 engine.element.style['pointer-events'] = 'initial';

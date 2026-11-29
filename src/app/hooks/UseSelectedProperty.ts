@@ -3,13 +3,7 @@ import type CreativeEngine from '@cesdk/engine';
 import { useEditor } from '../contexts/EditorContext';
 
 type PropertyType =
-  | 'Float'
-  | 'Bool'
-  | 'String'
-  | 'Color'
-  | 'Enum'
-  | 'Int'
-  | 'Double';
+  'Float' | 'Bool' | 'String' | 'Color' | 'Enum' | 'Int' | 'Double';
 
 const BLOCK_PROPERTY_METHODS: Record<
   PropertyType,
@@ -124,7 +118,7 @@ export const useProperty = (
     // A text block carries its colour itself and has no fill to subscribe to.
     const blockToSubscribeTo =
       propertyName.startsWith('fill/') && engine.block.supportsFill(block)
-        ? engine.block.getFill(block)
+        ? (engine.block.getFill(block) ?? block)
         : block;
     const unsubscribe = engine.event.subscribe(
       [blockToSubscribeTo],

@@ -70,7 +70,7 @@ const SlideUpPanel = ({
   }, [isExpanded, engine.element, setZoomPaddingBottom]);
 
   return (
-    <SlideUpContext.Provider
+    <SlideUpContext
       value={{
         isExpanded,
         defaultHeadline,
@@ -91,7 +91,7 @@ const SlideUpPanel = ({
         {!isExpanded && <SlideUpPanelHeader headline={defaultHeadline} />}
         {children}
       </div>
-    </SlideUpContext.Provider>
+    </SlideUpContext>
   );
 };
 
